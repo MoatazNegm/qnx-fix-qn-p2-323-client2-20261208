@@ -1,0 +1,42 @@
+{
+  "id": "WR323-05",
+  "title": "Role variant: who sees the week report view",
+  "bug": "QN-P2-323",
+  "kind": "role variant",
+  "area": "MS-07 production calendar: the plant manager week report view on the cockpit report screen (platform test 323 step 4097, sub-step 7)",
+  "roles": [
+    "plant.manager.1",
+    "admin",
+    "ci.lead.1",
+    "supervisor.1",
+    "technician.1",
+    "operator.1",
+    "sysadmin"
+  ],
+  "pages": "Cockpit reports, Waste & Concerns and All tabs",
+  "rules_checked": "Only the Plant Manager and the Admin see the new view (exact role names); Continuous Improvement Lead, Supervisor, Maintenance Technician, Machine Operator, System Administrator, an empty role and a mis-cased role do not.",
+  "setup": "Plant A Line 1, week from 2026-12-07 (7 days): shift 06:00-14:00 local = 16 half-hour windows (480 min) a day; plant holiday \"Plant holiday\" on 2026-12-09; 1 zero row (MISSED-WINDOW) on 2026-12-07; 2 SOP misses on 2026-12-08. Users plant.manager.1 (Plant Manager), admin (Admin) and one user per other role.",
+  "check": "sheets/checks/qn-p2-323-sheets.test.js, test \"WR323-05\" (run: NODE_PATH=<dir with typescript> node --test sheets/checks/*.test.js)",
+  "steps": [
+    {
+      "step_number": 1,
+      "description": "plant.manager.1 and admin open the Waste & Concerns tab",
+      "success_symptom": "Both see pm-calendar-report"
+    },
+    {
+      "step_number": 2,
+      "description": "ci.lead.1, supervisor.1, technician.1, operator.1 and sysadmin open the same tab",
+      "success_symptom": "None of them sees pm-calendar-report"
+    },
+    {
+      "step_number": 3,
+      "description": "A user with an empty role or the role \"plant manager\" (lower case)",
+      "success_symptom": "No view"
+    },
+    {
+      "step_number": 4,
+      "description": "plant.manager.1 on the All tab",
+      "success_symptom": "Exactly one week report card"
+    }
+  ]
+}
