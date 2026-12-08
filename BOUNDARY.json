@@ -1,0 +1,31 @@
+{
+  "bug": "QN-P2-323",
+  "source": "github.com/MoatazNegm/qnlean branch qnlean @ 9cc1a07",
+  "boundary": [
+    "features/calendar/server/msCalendar.js",
+    "features/calendar/ui/Calendar.tsx",
+    "features/cockpit/ui/CockpitPage.tsx"
+  ],
+  "stubs": [
+    "client/src/shared/BusyButton.tsx",
+    "client/src/shared/LoadingSpinner.tsx",
+    "client/src/shared/TableSearchBox.tsx",
+    "client/src/shared/csvExport.ts",
+    "client/src/shared/format.tsx",
+    "client/src/shared/panelKit.ts",
+    "features/andon/ui/AndonAlerts.tsx",
+    "features/concerns/ui/Concerns.tsx",
+    "features/losses/ui/Losses.tsx",
+    "features/site-time/ui/SiteTime.tsx",
+    "tests/harness.js"
+  ],
+  "tests": [
+    "tests/calendar.test.js"
+  ],
+  "external_packages": [
+    "@app/AppContext",
+    "@app/useCommonUi",
+    "lucide-react",
+    "react"
+  ]
+}
