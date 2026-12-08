@@ -3,6 +3,7 @@ import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, BarChart3, Clock
 import { useApp } from '@app/AppContext';
 import { useCommonUi } from '@app/useCommonUi';
 import { AndonPrioritySplit } from '@features/andon/ui/AndonAlerts';
+import { CalendarReport } from '@features/calendar/ui/Calendar';
 import { HandoverSafetyCard, WasteConcernsReport } from '@features/concerns/ui/Concerns';
 import { LossesUsdPanel } from '@features/losses/ui/Losses';
 import { PeriodReport } from '@features/site-time/ui/SiteTime';
@@ -1015,6 +1016,8 @@ export function CockpitPage() {
             {/* v2.6.64 (F-006 T4 'Also'): the handover safety items (read only) and the period report for the PM / CI Lead */}
             {(showAll || activeReportTab === 'waste_concerns') && <HandoverSafetyCard authFetch={authFetch} scopeQs={scopeRef.current.qs} />}
             {(showAll || activeReportTab === 'waste_concerns') && <div data-testid="pm-period-report"><PeriodReport authFetch={authFetch} /></div>}
+            {/* QN-P2-323 (MS-07, test 323): the week report of a line for the plant manager (and the admin); other roles see no new view */}
+            {(showAll || activeReportTab === 'waste_concerns') && currentUser && ['Plant Manager', 'Admin'].includes(currentUser.role) && <div data-testid="pm-calendar-report"><CalendarReport authFetch={authFetch} /></div>}
           </div>
         );
       })()}
